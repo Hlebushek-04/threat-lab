@@ -1,0 +1,194 @@
+# System
+2026-12-14T19:44:21+00:00
+Linux Ubuntu 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+
+# Network
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:b8:45:b1 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic noprefixroute enp0s3
+       valid_lft 85032sec preferred_lft 85032sec
+    inet6 fd17:625c:f037:2:a00:27ff:feb8:45b1/64 scope global dynamic noprefixroute 
+       valid_lft 86296sec preferred_lft 14296sec
+    inet6 fe80::a00:27ff:feb8:45b1/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                   
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=534,fd=19))
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=534,fd=17))
+LISTEN 0      4096       127.0.0.1:631       0.0.0.0:*    users:(("cupsd",pid=1916,fd=7))          
+LISTEN 0      4096           [::1]:631          [::]:*    users:(("cupsd",pid=1916,fd=6))          
+
+# Firewall
+Status: active
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N ufw-after-forward
+-N ufw-after-input
+-N ufw-after-logging-forward
+-N ufw-after-logging-input
+-N ufw-after-logging-output
+-N ufw-after-output
+-N ufw-before-forward
+-N ufw-before-input
+-N ufw-before-logging-forward
+-N ufw-before-logging-input
+-N ufw-before-logging-output
+-N ufw-before-output
+-N ufw-logging-allow
+-N ufw-logging-deny
+-N ufw-not-local
+-N ufw-reject-forward
+-N ufw-reject-input
+-N ufw-reject-output
+-N ufw-skip-to-policy-forward
+-N ufw-skip-to-policy-input
+-N ufw-skip-to-policy-output
+-N ufw-track-forward
+-N ufw-track-input
+-N ufw-track-output
+-N ufw-user-forward
+-N ufw-user-input
+-N ufw-user-limit
+-N ufw-user-limit-accept
+-N ufw-user-logging-forward
+-N ufw-user-logging-input
+-N ufw-user-logging-output
+-N ufw-user-output
+-A INPUT -j ufw-before-logging-input
+-A INPUT -j ufw-before-input
+-A INPUT -j ufw-after-input
+-A INPUT -j ufw-after-logging-input
+-A INPUT -j ufw-reject-input
+-A INPUT -j ufw-track-input
+-A FORWARD -j ufw-before-logging-forward
+-A FORWARD -j ufw-before-forward
+-A FORWARD -j ufw-after-forward
+-A FORWARD -j ufw-after-logging-forward
+-A FORWARD -j ufw-reject-forward
+-A FORWARD -j ufw-track-forward
+-A OUTPUT -j ufw-before-logging-output
+-A OUTPUT -j ufw-before-output
+-A OUTPUT -j ufw-after-output
+-A OUTPUT -j ufw-after-logging-output
+-A OUTPUT -j ufw-reject-output
+-A OUTPUT -j ufw-track-output
+-A ufw-after-input -p udp -m udp --dport 137 -j ufw-skip-to-policy-input
+-A ufw-after-input -p udp -m udp --dport 138 -j ufw-skip-to-policy-input
+-A ufw-after-input -p tcp -m tcp --dport 139 -j ufw-skip-to-policy-input
+-A ufw-after-input -p tcp -m tcp --dport 445 -j ufw-skip-to-policy-input
+-A ufw-after-input -p udp -m udp --dport 67 -j ufw-skip-to-policy-input
+-A ufw-after-input -p udp -m udp --dport 68 -j ufw-skip-to-policy-input
+-A ufw-after-input -m addrtype --dst-type BROADCAST -j ufw-skip-to-policy-input
+-A ufw-after-logging-forward -m limit --limit 3/min --limit-burst 10 -j LOG --log-prefix "[UFW BLOCK] "
+-A ufw-after-logging-input -m limit --limit 3/min --limit-burst 10 -j LOG --log-prefix "[UFW BLOCK] "
+-A ufw-before-forward -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A ufw-before-forward -p icmp -m icmp --icmp-type 3 -j ACCEPT
+-A ufw-before-forward -p icmp -m icmp --icmp-type 11 -j ACCEPT
+-A ufw-before-forward -p icmp -m icmp --icmp-type 12 -j ACCEPT
+-A ufw-before-forward -p icmp -m icmp --icmp-type 8 -j ACCEPT
+-A ufw-before-forward -j ufw-user-forward
+-A ufw-before-input -i lo -j ACCEPT
+-A ufw-before-input -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A ufw-before-input -m conntrack --ctstate INVALID -j ufw-logging-deny
+-A ufw-before-input -m conntrack --ctstate INVALID -j DROP
+-A ufw-before-input -p icmp -m icmp --icmp-type 3 -j ACCEPT
+-A ufw-before-input -p icmp -m icmp --icmp-type 11 -j ACCEPT
+-A ufw-before-input -p icmp -m icmp --icmp-type 12 -j ACCEPT
+-A ufw-before-input -p icmp -m icmp --icmp-type 8 -j ACCEPT
+-A ufw-before-input -p udp -m udp --sport 67 --dport 68 -j ACCEPT
+-A ufw-before-input -j ufw-not-local
+-A ufw-before-input -d 224.0.0.251/32 -p udp -m udp --dport 5353 -j ACCEPT
+-A ufw-before-input -d 239.255.255.250/32 -p udp -m udp --dport 1900 -j ACCEPT
+-A ufw-before-input -j ufw-user-input
+-A ufw-before-output -o lo -j ACCEPT
+-A ufw-before-output -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A ufw-before-output -j ufw-user-output
+-A ufw-logging-allow -m limit --limit 3/min --limit-burst 10 -j LOG --log-prefix "[UFW ALLOW] "
+-A ufw-logging-deny -m conntrack --ctstate INVALID -m limit --limit 3/min --limit-burst 10 -j RETURN
+-A ufw-logging-deny -m limit --limit 3/min --limit-burst 10 -j LOG --log-prefix "[UFW BLOCK] "
+-A ufw-not-local -m addrtype --dst-type LOCAL -j RETURN
+-A ufw-not-local -m addrtype --dst-type MULTICAST -j RETURN
+-A ufw-not-local -m addrtype --dst-type BROADCAST -j RETURN
+-A ufw-not-local -m limit --limit 3/min --limit-burst 10 -j ufw-logging-deny
+-A ufw-not-local -j DROP
+-A ufw-skip-to-policy-forward -j DROP
+-A ufw-skip-to-policy-input -j DROP
+-A ufw-skip-to-policy-output -j ACCEPT
+-A ufw-track-output -p tcp -m conntrack --ctstate NEW -j ACCEPT
+-A ufw-track-output -p udp -m conntrack --ctstate NEW -j ACCEPT
+-A ufw-user-limit -m limit --limit 3/min -j LOG --log-prefix "[UFW LIMIT BLOCK] "
+-A ufw-user-limit -j REJECT --reject-with icmp-port-unreachable
+-A ufw-user-limit-accept -j ACCEPT
+
+# Packages (top 50)
+┌── Desired=Unknown/Install/Remove/Purge/Hold
+│┌─ Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+││┌ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+│││ Name                                             Version                                    Architecture Description
+├┼┼─════════════════════════════════════════════════─══════════════════════════════════════════─════════════─════════════════════════════════════════════════════════════════════════════════
+ii  3cpio                                            0.14.0-1ubuntu1                            amd64        Manage initrd cpio archives
+ii  accountsservice                                  23.13.9-8ubuntu5.2                         amd64        query and manipulate user account information
+ii  acl                                              2.3.2-2                                    amd64        access control list - utilities
+ii  adduser                                          3.153ubuntu1                               all          add and remove users and groups
+ii  adwaita-icon-theme                               50.0-1                                     all          default icon theme of GNOME
+ii  alsa-base                                        1.0.25+dfsg-0ubuntu9                       all          ALSA driver configuration files
+ii  alsa-topology-conf                               1.2.5.1-3build1                            all          ALSA topology configuration files
+ii  alsa-ucm-conf                                    1.2.15.3-1ubuntu1.5                        all          ALSA Use Case Manager configuration files
+ii  alsa-utils                                       1.2.15.2-1ubuntu1                          amd64        Utilities for configuring and using ALSA
+ii  amd64-microcode                                  3.20251202.1ubuntu2                        amd64        Platform firmware and microcode for AMD CPUs and SoCs
+ii  anacron                                          2.3-45ubuntu1                              amd64        cron-like program that doesn't go by time
+ii  apparmor                                         5.0.2-0ubuntu1~26.04.1                     amd64        user-space parser utility for AppArmor
+ii  apport                                           2.34.1-0ubuntu0.1                          all          automatically generate crash reports for debugging
+ii  apport-core-dump-handler                         2.34.1-0ubuntu0.1                          all          Kernel core dump handler for Apport
+ii  apport-gtk                                       2.34.1-0ubuntu0.1                          all          GTK+ frontend for the apport crash report system
+ii  apport-symptoms                                  0.25build1                                 all          symptom scripts for apport
+ii  appstream                                        1.1.2-1                                    amd64        Software component metadata management
+ii  apt                                              3.2.1ubuntu0.1                             amd64        commandline package manager
+ii  apt-config-icons                                 1.1.2-1                                    all          APT configuration snippet to enable icon downloads
+ii  apt-config-icons-hidpi                           1.1.2-1                                    all          APT configuration snippet to enable HiDPI icon downloads
+ii  aptdaemon                                        2.0.2build1                                all          transaction based package management service
+ii  aptdaemon-data                                   2.0.2build1                                all          data files for clients
+ii  aspell                                           0.60.8.2-3                                 amd64        GNU Aspell spell-checker
+ii  aspell-en                                        2020.12.07-0-1.1build1                     all          English dictionary for GNU Aspell
+ii  at-spi2-common                                   2.60.4-0ubuntu0.1                          all          Assistive Technology Service Provider Interface (common files)
+ii  at-spi2-core                                     2.60.4-0ubuntu0.1                          amd64        Assistive Technology Service Provider Interface (D-Bus core)
+ii  auditd                                           1:4.1.2-1ubuntu0.1                         amd64        User space tools for security auditing
+ii  avahi-daemon                                     0.8-18ubuntu1.1                            amd64        Avahi mDNS/DNS-SD daemon
+ii  baobab                                           49.1-2                                     amd64        GNOME disk usage analyzer
+ii  base-files                                       14ubuntu6.2                                amd64        Debian base system miscellaneous files
+ii  base-passwd                                      3.6.8                                      amd64        Debian base system master password and group files
+ii  bash                                             5.3-2ubuntu1                               amd64        GNU Bourne Again SHell
+ii  bash-completion                                  1:2.16.0-8build1                           all          programmable completion for the bash shell
+ii  bc                                               1.07.1-4build1                             amd64        GNU bc arbitrary precision calculator language
+ii  bind9-dnsutils                                   1:9.20.24-1ubuntu0.5                       amd64        Clients provided with BIND 9
+ii  bind9-host                                       1:9.20.24-1ubuntu0.5                       amd64        DNS Lookup Utility
+ii  bind9-libs:amd64                                 1:9.20.24-1ubuntu0.5                       amd64        Shared Libraries used by BIND 9
+ii  binutils                                         2.46-3ubuntu2.1                            amd64        GNU assembler, linker and binary utilities
+ii  binutils-common:amd64                            2.46-3ubuntu2.1                            amd64        Common files for the GNU assembler, linker and binary utilities
+ii  binutils-x86-64-linux-gnu                        2.46-3ubuntu2.1                            amd64        GNU binary utilities, for x86-64-linux-gnu target
+ii  bluez                                            5.85-4ubuntu0.4                            amd64        Bluetooth tools and daemons
+ii  bluez-cups                                       5.85-4ubuntu0.4                            amd64        Bluetooth printer driver for CUPS
+ii  bluez-obexd                                      5.85-4ubuntu0.4                            amd64        bluez obex daemon
+ii  bolt                                             0.9.10-1                                   amd64        system daemon to manage thunderbolt 3 devices
+ii  bpfcc-tools                                      0.35.0+ds-1ubuntu2                         all          tools for BPF Compiler Collection (BCC)
